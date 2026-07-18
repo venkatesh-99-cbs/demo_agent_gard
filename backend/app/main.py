@@ -29,5 +29,6 @@ def read_root():
     }
 
 app.include_router(auth.router, prefix="/api")
+app.include_router(auth.router, prefix="")
 app.include_router(repos.router, prefix="/api")
 app.include_router(dashboard.router, prefix="/api")
