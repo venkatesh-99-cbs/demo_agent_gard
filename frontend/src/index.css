@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#030014] text-[#F3F4F6] min-h-screen font-sans overflow-x-hidden;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(120, 119, 198, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 40%);
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  @apply bg-white/[0.02] border border-white/[0.05] backdrop-blur-xl rounded-2xl shadow-2xl shadow-purple-500/[0.02];
+}
+
+.glass-panel-hover {
+  @apply transition-all duration-300 hover:bg-white/[0.04] hover:border-purple-500/20 hover:shadow-purple-500/[0.05];
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-400 via-purple-400 to-indigo-400;
+}
+
+.gradient-border {
+  @apply border border-transparent bg-gradient-to-r from-purple-500 to-indigo-500 [background-clip:padding-box,border-box];
+}
