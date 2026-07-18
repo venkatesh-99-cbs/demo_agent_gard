@@ -170,7 +170,7 @@ def github_callback(code: str, db: Session = Depends(get_db)):
         access_token = res_data.get("access_token")
         if not access_token:
             # If OAuth fails, redirect back to login page with parameter
-            return RedirectResponse(url="http://localhost:3000/login?error=oauth_failed")
+            return RedirectResponse(url="http://localhost:5173/login?error=oauth_failed")
 
         user_res = requests.get(
             "https://api.github.com/user",
@@ -211,7 +211,7 @@ def github_callback(code: str, db: Session = Depends(get_db)):
             "email": user.email,
             "avatar_url": user.avatar_url
         }))
-        return RedirectResponse(url=f"http://localhost:3000/?token={token}&user={user_json}")
+        return RedirectResponse(url=f"http://localhost:5173/?token={token}&user={user_json}")
     except Exception:
         # Secure fallback for sandbox mock login integration
         demo_user = db.query(models.User).filter_by(username="ShieldDeveloper").first()
@@ -234,7 +234,7 @@ def github_callback(code: str, db: Session = Depends(get_db)):
             "email": demo_user.email,
             "avatar_url": demo_user.avatar_url
         }))
-        return RedirectResponse(url=f"http://localhost:3000/?token={token}&user={user_json}")
+        return RedirectResponse(url=f"http://localhost:5173/?token={token}&user={user_json}")
 
 @router.get("/me")
 def get_me(db: Session = Depends(get_db)):
